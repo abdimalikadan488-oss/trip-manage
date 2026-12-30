@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIRGIIR | Transport Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">G</div>
+            <div>
+                <h2>GIRGIIR</h2>
+                <span>LOGISTICS SYSTEM</span>
+            </div>
+        </div>
+
+        <p class="navigation-label">MAIN MENU</p>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+            <button class="nav-link" data-page="fleet">▣ Fleet Management</button>
+            <button class="nav-link" data-page="drivers">♙ Drivers</button>
+            <button class="nav-link" data-page="dispatch">⇄ Dispatch</button>
+            <button class="nav-link" data-page="trips">▤ Trip Management</button>
+            <button class="nav-link" data-page="fuel">◉ Fuel Management</button>
+            <button class="nav-link" data-page="finance">▥ Finance</button>
+            <button class="nav-link" data-page="reports">▧ Reports</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="profile-avatar">AD</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Management account</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="heading-group">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>GIRGIIR Transport Management</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">● System Online</span>
+                <div class="profile-avatar">AD</div>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <!-- DASHBOARD -->
+            <div id="dashboardPage">
+
+                <div class="welcome-section">
+                    <div>
+                        <h1>Business Overview</h1>
+                        <p>Monitor your transport operations and performance.</p>
+                    </div>
+                    <div id="currentDate"></div>
+                </div>
+
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <span>Total Vehicles</span>
+                        <h2 id="totalVehicles">0</h2>
+                        <small>Registered fleet</small>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span>Active Trips</span>
+                        <h2 id="activeTrips">0</h2>
+                        <small>Currently operating</small>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span>Available Vehicles</span>
+                        <h2 id="availableVehicles">0</h2>
+                        <small>Ready for dispatch</small>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span>Monthly Revenue</span>
+                        <h2 id="monthlyRevenue">KES 0</h2>
+                        <small>Demo revenue records</small>
+                    </article>
+                </div>
+
+                <section class="content-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Fleet Overview</h2>
+                            <p>Current company vehicle records</p>
+                        </div>
+
+                        <button class="primary-button" data-page="fleet">
+                            Manage Fleet
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Registration</th>
+                                    <th>Vehicle Type</th>
+                                    <th>Driver</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardFleetBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- FLEET MANAGEMENT -->
+            <div id="fleetPage" hidden>
+
+                <div class="welcome-section">
+                    <div>
+                        <h1>Fleet Management</h1>
+                        <p>Register, monitor and manage company vehicles.</p>
+                    </div>
+
+                    <button class="primary-button" id="addVehicleBtn">
+                        + Register Vehicle
+                    </button>
+                </div>
+
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <span>Total Fleet</span>
+                        <h2 id="fleetTotal">0</h2>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span>Available</span>
+                        <h2 id="fleetAvailable">0</h2>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span>On Trip</span>
+                        <h2 id="fleetOnTrip">0</h2>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span>Maintenance</span>
+                        <h2 id="fleetMaintenance">0</h2>
+                    </article>
+                </div>
+
+                <section class="content-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Registered Vehicles</h2>
+                            <p>Complete vehicle register</p>
+                        </div>
+                    </div>
+
+                    <div class="fleet-controls">
+                        <input type="search" id="vehicleSearch"
+                               placeholder="Search registration or driver...">
+
+                        <select id="statusFilter">
+                            <option value="All">All statuses</option>
+                            <option value="Available">Available</option>
+                            <option value="On Trip">On Trip</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Registration</th>
+                                    <th>Vehicle Type</th>
+                                    <th>Driver</th>
+                                    <th>Capacity</th>
+                                    <th>Mileage</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fleetTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="fleetEmpty" class="empty-message" hidden>
+                        No vehicles match your search.
+                    </p>
+                </section>
+            </div>
+
+            <!-- TRIP MANAGEMENT -->
+            <div id="tripsPage" hidden>
+
+                <div class="welcome-section">
+                    <div>
+                        <h1>Trip Management</h1>
+                        <p>Register, track and manage transport trips.</p>
+                    </div>
+
+                    <button class="primary-button" id="addTripBtn">
+                        + Create New Trip
+                    </button>
+                </div>
+
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <span>Total Trips</span>
+                        <h2 id="tripTotal">0</h2>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span>Planned Trips</span>
+                        <h2 id="tripPlanned">0</h2>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span>Ongoing Trips</span>
+                        <h2 id="tripOngoing">0</h2>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span>Completed Trips</span>
+                        <h2 id="tripCompleted">0</h2>
+                    </article>
+                </div>
+
+                <section class="content-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Company Trip Register</h2>
+                            <p>All registered transport operations</p>
+                        </div>
+                    </div>
+
+                    <div class="fleet-controls">
+                        <input type="search" id="tripSearch"
+                               placeholder="Search trip, customer or route...">
+
+                        <select id="tripStatusFilter">
+                            <option value="All">All trip statuses</option>
+                            <option value="Planned">Planned</option>
+                            <option value="Ongoing">Ongoing</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Trip ID</th>
+                                    <th>Customer</th>
+                                    <th>Route</th>
+                                    <th>Vehicle</th>
+                                    <th>Cargo</th>
+                                    <th>Quantity</th>
+                                    <th>Charge (KES)</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tripTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <p id="tripEmpty" class="empty-message" hidden>
+                        No trips found.
+                    </p>
+                </section>
+            </div>
+
+            <!-- OTHER MODULES -->
+            <div id="modulePage" hidden>
+                <section class="content-panel">
+                    <h2 id="moduleHeading"></h2>
+                    <p id="moduleDescription"></p>
+                    <p class="module-message">
+                        This module will be developed in a later phase.
+                    </p>
+                </section>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<!-- VEHICLE FORM -->
+<div class="modal" id="vehicleModal" hidden>
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="modalTitle">Register New Vehicle</h2>
+            <button type="button" id="closeModal" class="close-button">×</button>
+        </div>
+
+        <form id="vehicleForm">
+            <input type="hidden" id="vehicleId">
+
+            <label for="registration">Registration Number</label>
+            <input id="registration" required maxlength="15"
+                   placeholder="e.g. KDA 123A">
+
+            <label for="vehicleType">Vehicle Type</label>
+            <select id="vehicleType" required>
+                <option value="">Select type</option>
+                <option>Trailer</option>
+                <option>Fuel Tanker</option>
+                <option>Flatbed</option>
+                <option>Tipper</option>
+                <option>Cargo Truck</option>
+                <option>Box Truck</option>
+                <option>Other</option>
+            </select>
+
+            <label for="driver">Driver Name</label>
+            <input id="driver" required placeholder="Enter driver name">
+
+            <label for="capacity">Capacity</label>
+            <input id="capacity" required
+                   placeholder="e.g. 30 tonnes or 30,000 litres">
+
+            <label for="mileage">Mileage (km)</label>
+            <input id="mileage" type="number" min="0" required>
+
+            <label for="vehicleStatus">Vehicle Status</label>
+            <select id="vehicleStatus" required>
+                <option>Available</option>
+                <option>On Trip</option>
+                <option>Maintenance</option>
+            </select>
+
+            <div class="form-buttons">
+                <button type="submit" class="primary-button">Save Vehicle</button>
+                <button type="button" id="cancelModal"
+                        class="secondary-button">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- TRIP FORM -->
+<div class="modal" id="tripModal" hidden>
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="tripModalTitle">Create New Trip</h2>
+            <button type="button" id="closeTripModal"
+                    class="close-button">×</button>
+        </div>
+
+        <form id="tripForm">
+            <input type="hidden" id="tripId">
+
+            <label for="tripCustomer">Customer / Company</label>
+            <input id="tripCustomer" required
+                   placeholder="Enter customer name">
+
+            <label for="tripOrigin">Origin</label>
+            <input id="tripOrigin" required placeholder="e.g. Garissa">
+
+            <label for="tripDestination">Destination</label>
+            <input id="tripDestination" required
+                   placeholder="e.g. Mandera">
+
+            <label for="tripVehicle">Select Vehicle</label>
+            <select id="tripVehicle" required>
+                <option value="">Select available vehicle</option>
+            </select>
+
+            <label for="tripCargo">Cargo Description</label>
+            <input id="tripCargo" required
+                   placeholder="e.g. Cement, fuel, machinery">
+
+            <label for="tripQuantity">Quantity</label>
+            <input id="tripQuantity" required
+                   placeholder="e.g. 30 tonnes or 30,000 litres">
+
+            <label for="tripCharge">Transport Charge (KES)</label>
+            <input id="tripCharge" type="number" min="0" step="0.01"
+                   required placeholder="Enter transport charge">
+
+            <label for="tripStartDate">Trip Start Date</label>
+            <input id="tripStartDate" type="date" required>
+
+            <label for="tripStatus">Trip Status</label>
+            <select id="tripStatus" required>
+                <option>Planned</option>
+                <option>Ongoing</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+
+            <div class="form-buttons">
+                <button type="submit" class="primary-button">Save Trip</button>
+                <button type="button" id="cancelTripModal"
+                        class="secondary-button">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script src="driver.js"></script>
+<script src="dispatch.js"></script>
+<script src="fuel.js"></script>
+<script src="finance.js"></script>
+<script src="report.js"></script>
+<script src="notifications.js"></script>
+
+</body>
+</html>
